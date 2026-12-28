@@ -13,6 +13,7 @@ import {
   PROJECTS_DATA,
   SKILLS_DATA,
 } from './data/portfolio.data';
+import { ContactComponent } from './contact-component/contact-component';
 
 @Component({
   imports: [
@@ -21,6 +22,7 @@ import {
     SkillsComponent,
     ExperienceComponent,
     ProjectsComponent,
+    ContactComponent,
     FooterComponent,
   ],
   selector: 'app-root',
