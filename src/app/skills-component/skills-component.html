@@ -1,0 +1,28 @@
+<section id="skills" class="section-wrapper" aria-labelledby="skills-heading">
+  <div class="header-row">
+    <h2 id="skills-heading" class="section-title">Technical Skills</h2>
+    <input
+      type="search"
+      placeholder="Filter skills (e.g., Angular, RxJS, Docker)..."
+      aria-label="Filter technical skills"
+      [value]="searchQuery()"
+      (input)="onSearch($event)"
+      class="filter-input"
+    />
+  </div>
+
+  <div class="skills-grid">
+    @for (group of filteredSkills(); track group.category) {
+      <div class="skill-category">
+        <h3>{{ group.category }}</h3>
+        <div class="skill-tags">
+          @for (skill of group.items; track skill.name) {
+            <span class="tag" [class.highlight]="skill.highlight">{{ skill.name }}</span>
+          }
+        </div>
+      </div>
+    } @empty {
+      <p class="empty-msg">No skills matched "{{ searchQuery() }}".</p>
+    }
+  </div>
+</section>

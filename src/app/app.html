@@ -1,0 +1,47 @@
+<app-navbar-component />
+
+<main>
+  <app-profile-component
+    [name]="profile.name"
+    [initials]="profile.initials"
+    [avatarUrl]="profile.avatarUrl"
+    [title]="profile.title"
+    [availability]="profile.availability"
+    [summary]="profile.summary"
+    [email]="profile.email"
+    [metrics]="metrics"
+  />
+
+  <app-skills-component [skillGroups]="skills" />
+
+  <app-experience-component [experiences]="experiences" />
+
+  <app-projects-component [projects]="projects" />
+
+  <!-- Education & Certifications -->
+  <section id="education" class="section-wrapper edu-section" aria-labelledby="education-heading">
+    <h2 id="education-heading" class="section-title">Education & Certification</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <h3>{{ profile.education.degree }}</h3>
+        <p>{{ profile.education.field }}</p>
+        <p class="accent-text">{{ profile.education.institution }}</p>
+      </div>
+      <div class="edu-card">
+        <h3>{{ profile.certification.title }}</h3>
+        <p>{{ profile.certification.details }}</p>
+        <p class="success-text">Certified</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-contact-component />
+
+<app-footer-component
+  [name]="profile.name"
+  [location]="profile.location"
+  [email]="profile.email"
+  [phone]="profile.phone"
+  [liveProjectUrl]="projects[0].liveUrl"
+/>

@@ -1,0 +1,30 @@
+.edu-section {
+  border-bottom: none;
+}
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+.edu-card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+  }
+  p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+  .accent-text {
+    margin-top: 0.25rem;
+    color: var(--accent);
+  }
+  .success-text {
+    margin-top: 0.25rem;
+    color: var(--success);
+  }
+}

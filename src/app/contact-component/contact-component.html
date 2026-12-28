@@ -1,0 +1,60 @@
+<section id="contact" class="section-wrapper contact-section" aria-labelledby="contact-heading">
+  <h2 id="contact-heading" class="section-title">Get In Touch</h2>
+  <p class="subtitle">Have a frontend role or project in mind? Send a direct message.</p>
+
+  @if (submitted()) {
+    <div class="success-banner" role="status">
+      <strong>Message ready!</strong> Thanks for reaching out. You can also email me directly at
+      <a href="mailto:kumarsunnyd01@gmail.com">kumarsunnyd01@gmail.com</a>.
+      <button type="button" class="reset-btn" (click)="resetForm()">Send another</button>
+    </div>
+  } @else {
+    <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate class="contact-form">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input
+          id="name"
+          type="text"
+          formControlName="name"
+          placeholder="Recruiter / Hiring Manager Name"
+          [attr.aria-invalid]="isInvalid('name')"
+        />
+        @if (isInvalid('name')) {
+          <span class="error-text" role="alert">Please enter a valid name.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@company.com"
+          [attr.aria-invalid]="isInvalid('email')"
+        />
+        @if (isInvalid('email')) {
+          <span class="error-text" role="alert">Please enter a valid email address.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea
+          id="message"
+          rows="4"
+          formControlName="message"
+          placeholder="Tell me about the role, team, or project..."
+          [attr.aria-invalid]="isInvalid('message')"
+        ></textarea>
+        @if (isInvalid('message')) {
+          <span class="error-text" role="alert">Message must be at least 15 characters.</span>
+        }
+      </div>
+
+      <button type="submit" class="submit-btn" [disabled]="contactForm.invalid">
+        Send Message
+      </button>
+    </form>
+  }
+</section>
