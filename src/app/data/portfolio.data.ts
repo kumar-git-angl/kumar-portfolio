@@ -8,8 +8,8 @@ export const PROFILE_DATA = {
   location: 'Hyderabad, Telangana, 500032',
   email: 'kumarsunnyd01@gmail.com',
   phone: '+91 9113209966',
-  linkedin: 'https://linkedin.com', // Replace with your LinkedIn URL
-  github: 'https://github.com', // Replace with your GitHub URL
+  portfolio: 'https://kumar-portfolio-liard.vercel.app', // Replace with your LinkedIn URL
+  github: 'https://github.com/kumar-git-angl/kumar-portfolio', // Replace with your GitHub URL
   availability: 'Available for Frontend & UI Engineering Roles • Hyderabad / Remote',
   summary:
     'Software Developer with 5+ years of experience building modern, accessible, and high-performance client-side applications. Specialized in translating complex Figma designs into scalable web interfaces using Angular (v7–v22), RxJS, NgRx, and JavaScript while optimizing Core Web Vitals.',

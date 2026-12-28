@@ -21,6 +21,7 @@ function noWhitespaceValidator(control: AbstractControl): ValidationErrors | nul
 export class ContactComponent {
   private readonly fb = inject(FormBuilder);
   readonly submitted = signal(false);
+  readonly recipientEmail = 'kumarsunnyd01@gmail.com';
 
   readonly contactForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, noWhitespaceValidator]],
@@ -34,11 +35,16 @@ export class ContactComponent {
   }
 
   onSubmit(): void {
-    if (this.contactForm.valid) {
-      this.submitted.set(true);
-    } else {
+    if (this.contactForm.invalid) {
       this.contactForm.markAllAsTouched();
+      return;
     }
+
+    const { name, email, message } = this.contactForm.getRawValue();
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+    window.location.href = `mailto:${this.recipientEmail}?subject=${subject}&body=${body}`;
+    this.submitted.set(true);
   }
 
   resetForm(): void {
