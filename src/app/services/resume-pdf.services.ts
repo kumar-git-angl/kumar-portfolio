@@ -60,7 +60,7 @@ export class ResumePdfService {
     // Header Line 2: Clickable LinkedIn | GitHub | Live Portfolio
     let linkX = marginX;
     const headerLinks = [
-      { label: PROFILE_DATA.linkedin.replace('https://', ''), url: PROFILE_DATA.linkedin },
+      { label: PROFILE_DATA.portfolio.replace('https://', ''), url: PROFILE_DATA.portfolio },
       { label: PROFILE_DATA.github.replace('https://', ''), url: PROFILE_DATA.github },
       { label: PROJECTS_DATA[0].liveUrl.replace('https://', ''), url: PROJECTS_DATA[0].liveUrl },
     ];
