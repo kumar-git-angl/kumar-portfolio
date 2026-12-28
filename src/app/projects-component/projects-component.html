@@ -1,0 +1,19 @@
+<section id="projects" class="section-wrapper" aria-labelledby="projects-heading">
+  <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+  @for (project of projects(); track project.title) {
+    <article class="project-card">
+      <div class="project-top">
+        <h3>{{ project.title }}</h3>
+        <a [href]="project.liveUrl" target="_blank" rel="noopener noreferrer" class="btn-live">
+          Live Demo ↗
+        </a>
+      </div>
+      <p class="desc">{{ project.description }}</p>
+      <div class="skill-tags">
+        @for (tech of project.techStack; track tech) {
+          <span class="tag highlight">{{ tech }}</span>
+        }
+      </div>
+    </article>
+  }
+</section>

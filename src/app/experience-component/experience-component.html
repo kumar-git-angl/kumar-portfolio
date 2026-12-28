@@ -1,0 +1,22 @@
+<section id="experience" class="section-wrapper" aria-labelledby="experience-heading">
+  <h2 id="experience-heading" class="section-title">Professional Experience</h2>
+  <div class="timeline">
+    @for (exp of experiences(); track exp.company + exp.period) {
+      <article class="exp-card">
+        <div class="exp-header">
+          <div>
+            <h3 class="exp-role">{{ exp.role }}</h3>
+            <div class="exp-company">{{ exp.company }} • {{ exp.location }}</div>
+          </div>
+          <span class="exp-meta">{{ exp.period }}</span>
+        </div>
+        <div class="exp-project">Project: {{ exp.project }}</div>
+        <ul class="exp-list">
+          @for (item of exp.achievements; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>

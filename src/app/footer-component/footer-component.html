@@ -1,0 +1,11 @@
+<footer id="contact">
+  <div class="footer-content">
+    <p class="location">Based in {{ location() }} • Open to opportunities</p>
+    <div class="contact-links">
+      <a [href]="'mailto:' + email()">{{ email() }}</a>
+      <a [href]="'tel:' + phone()">{{ phone() }}</a>
+      <a [href]="liveProjectUrl()" target="_blank" rel="noopener noreferrer">E-Commerce Live App</a>
+    </div>
+    <p class="copyright">© 2026 {{ name() }}. Built with Angular Standalone & Signals.</p>
+  </div>
+</footer>

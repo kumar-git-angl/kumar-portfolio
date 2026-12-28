@@ -1,0 +1,77 @@
+<section class="section-wrapper profile" aria-labelledby="profile-heading">
+  <div class="profile-grid">
+    <!-- Left Column: Intro & CTAs -->
+    <div class="profile-content">
+      <div class="badge">{{ availability() }}</div>
+      <h1 id="profile-heading">
+        Hi, I'm <span>{{ name() }}</span>.<br />{{ title() }}.
+      </h1>
+      <p>{{ summary() }}</p>
+      <div class="profile-actions">
+        <a href="#projects" class="btn btn-primary">View Featured Project</a>
+        <a [href]="'mailto:' + email()" class="btn btn-secondary">Get In Touch</a>
+        <button
+          type="button"
+          class="btn btn-outline-accent"
+          [disabled]="isGeneratingPdf()"
+          (click)="onDownloadResume()"
+          aria-label="Download Kumar Sunny Resume as PDF"
+        >
+          @if (isGeneratingPdf()) {
+            <span>Generating PDF...</span>
+          } @else {
+            <span>↓ Download Resume (PDF)</span>
+          }
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Column: Customizable Avatar Slot -->
+    <div class="avatar-column">
+      <div class="avatar-ring">
+        @if (activeAvatarUrl() && !imageFailed()) {
+          <img
+            [src]="activeAvatarUrl()"
+            [alt]="name() + ' profile photo'"
+            width="200"
+            height="200"
+            fetchpriority="high"
+            (error)="onImageError()"
+            class="avatar-img"
+          />
+        } @else {
+          <div class="avatar-fallback" [attr.aria-label]="name() + ' initials'">
+            {{ initials() }}
+          </div>
+        }
+        <span class="status-dot" title="Open to opportunities" aria-hidden="true"></span>
+      </div>
+
+      <!-- Interactive Photo Customizer -->
+      <div class="avatar-controls">
+        <label class="upload-chip" tabindex="0">
+          <span>📷 Upload Photo</span>
+          <input
+            type="file"
+            accept="image/png, image/jpeg, image/webp"
+            (change)="onFileSelected($event)"
+            class="sr-only"
+          />
+        </label>
+        @if (uploadedPreviewUrl()) {
+          <button type="button" class="reset-chip" (click)="resetAvatar()">Reset</button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Career Metrics -->
+  <div class="metrics-grid" aria-label="Career Highlights">
+    @for (metric of metrics(); track metric.label) {
+      <div class="metric-card">
+        <div class="metric-value">{{ metric.value }}</div>
+        <div class="metric-label">{{ metric.label }}</div>
+      </div>
+    }
+  </div>
+</section>

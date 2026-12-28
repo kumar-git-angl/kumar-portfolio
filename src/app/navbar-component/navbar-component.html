@@ -1,0 +1,75 @@
+<header>
+  <div class="nav-container">
+    <a href="#" class="logo" aria-label="Kumar Sunny Home" (click)="onBrandClick()">
+      Kumar<span>Sunny</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="nav-right">
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <ul>
+          @for (item of navItems; track item.id) {
+            <li>
+              <a
+                [href]="'#' + item.id"
+                [class.active]="activeSection() === item.id"
+                [attr.aria-current]="activeSection() === item.id ? 'page' : null"
+                (click)="selectSection(item.id)"
+              >
+                {{ item.label }}
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <!-- Theme Toggle -->
+      <button
+        type="button"
+        class="icon-btn"
+        (click)="themeService.toggleTheme()"
+        [attr.aria-label]="
+          'Switch to ' + (themeService.theme() === 'dark' ? 'light' : 'dark') + ' mode'
+        "
+      >
+        {{ themeService.theme() === 'dark' ? '☀️' : '🌙' }}
+      </button>
+
+      <!-- Mobile Hamburger Toggle -->
+      <button
+        type="button"
+        class="icon-btn hamburger-btn"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="mobileMenuOpen()"
+        aria-controls="mobile-nav-drawer"
+        [attr.aria-label]="mobileMenuOpen() ? 'Close navigation menu' : 'Open navigation menu'"
+      >
+        <span class="hamburger-icon" [class.open]="mobileMenuOpen()" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Drawer -->
+  @if (mobileMenuOpen()) {
+    <nav id="mobile-nav-drawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <ul>
+        @for (item of navItems; track item.id) {
+          <li>
+            <a
+              [href]="'#' + item.id"
+              [class.active]="activeSection() === item.id"
+              [attr.aria-current]="activeSection() === item.id ? 'page' : null"
+              (click)="selectSection(item.id)"
+            >
+              {{ item.label }}
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+</header>
