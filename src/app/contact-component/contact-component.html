@@ -14,12 +14,19 @@
 
   @if (submitted()) {
     <div class="success-banner" role="status">
-      <span><strong>Message prepared!</strong> Choose how you'd like to send it:</span>
+      <span><strong>Message ready!</strong> Choose your preferred way to send:</span>
       <div class="banner-actions">
-        <a [href]="getGmailWebUrl()" target="_blank" rel="noopener" class="btn-action primary">
-          ✉️ Open in Gmail Web ↗
-        </a>
-        <a [href]="getMailtoUrl()" class="btn-action secondary"> 📧 Default Mail App </a>
+        @if (isMobileDevice()) {
+          <!-- Mobile: mailto: launches Gmail / Apple Mail app natively -->
+          <a [href]="getMailtoUrl()" class="btn-action primary"> 📱 Open Gmail / Mail App </a>
+        } @else {
+          <!-- Desktop: opens Gmail Web compose directly in a new tab -->
+          <a [href]="getGmailWebUrl()" target="_blank" rel="noopener" class="btn-action primary">
+            ✉️ Open in Gmail Web ↗
+          </a>
+          <a [href]="getMailtoUrl()" class="btn-action secondary"> 📧 Desktop Mail App </a>
+        }
+
         <button type="button" class="btn-action secondary" (click)="copyEmail()">
           {{ copied() ? '✓ Copied!' : '📋 Copy Email' }}
         </button>

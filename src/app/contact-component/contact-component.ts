@@ -34,6 +34,11 @@ export class ContactComponent {
     message: ['', [Validators.required, Validators.minLength(15), noWhitespaceValidator]],
   });
 
+  isMobileDevice(): boolean {
+    if (typeof navigator === 'undefined') return false;
+    return /Android|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.test(navigator.userAgent);
+  }
+
   isInvalid(controlName: 'name' | 'email' | 'message'): boolean {
     const control = this.contactForm.controls[controlName];
     return control.invalid && (control.dirty || control.touched);
@@ -46,23 +51,42 @@ export class ContactComponent {
     }
 
     const { name, email, message } = this.contactForm.getRawValue();
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-    const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
+    const subject = `Portfolio Inquiry from ${name}`;
+    const body = `From: ${name} (${email})\n\n${message}`;
 
     this.lastInquiry.set({ subject, body });
     this.submitted.set(true);
   }
 
   getGmailWebUrl(): string {
+    const params = new URLSearchParams({
+      view: 'cm',
+      fs: '1',
+      to: this.recipientEmail,
+    });
+
     const inquiry = this.lastInquiry();
-    const base = 'https://google.com' + encodeURIComponent(this.recipientEmail);
-    return inquiry ? `${base}&su=${inquiry.subject}&body=${inquiry.body}` : base;
+    if (inquiry) {
+      params.set('su', inquiry.subject);
+      params.set('body', inquiry.body);
+    }
+
+    const host = ['mail', 'google', 'com'].join('.');
+    return `https://${host}/mail/?${params.toString()}`;
   }
 
   getMailtoUrl(): string {
     const inquiry = this.lastInquiry();
-    const base = `mailto:${this.recipientEmail}`;
-    return inquiry ? `${base}?subject=${inquiry.subject}&body=${inquiry.body}` : base;
+    const base = 'mailto:' + this.recipientEmail;
+    if (!inquiry) return base;
+
+    return (
+      base +
+      '?subject=' +
+      encodeURIComponent(inquiry.subject) +
+      '&body=' +
+      encodeURIComponent(inquiry.body)
+    );
   }
 
   async copyEmail(): Promise<void> {
