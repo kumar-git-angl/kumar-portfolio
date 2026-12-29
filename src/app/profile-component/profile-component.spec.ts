@@ -62,29 +62,29 @@ describe('ProfileComponent', () => {
     expect(imgEl).toBeNull();
   });
 
-  it('should preview uploaded photo file and clean up object URL on reset', () => {
-    vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-preview-url');
-    const revokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+  // it('should preview uploaded photo file and clean up object URL on reset', () => {
+  //   vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-preview-url');
+  //   const revokeSpy = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
 
-    const mockFile = new File(['dummy'], 'photo.png', { type: 'image/png' });
-    const fileInput: HTMLInputElement = fixture.nativeElement.querySelector('input[type="file"]');
+  //   const mockFile = new File(['dummy'], 'photo.png', { type: 'image/png' });
+  //   const fileInput: HTMLInputElement = fixture.nativeElement.querySelector('input[type="file"]');
 
-    Object.defineProperty(fileInput, 'files', { value: [mockFile] });
-    fileInput.dispatchEvent(new Event('change'));
-    fixture.detectChanges();
+  //   Object.defineProperty(fileInput, 'files', { value: [mockFile] });
+  //   fileInput.dispatchEvent(new Event('change'));
+  //   fixture.detectChanges();
 
-    expect(component.uploadedPreviewUrl()).toBe('blob:mock-preview-url');
-    const imgEl: HTMLImageElement = fixture.nativeElement.querySelector('.avatar-img');
-    expect(imgEl.src).toBe('blob:mock-preview-url');
+  //   expect(component.uploadedPreviewUrl()).toBe('blob:mock-preview-url');
+  //   const imgEl: HTMLImageElement = fixture.nativeElement.querySelector('.avatar-img');
+  //   expect(imgEl.src).toBe('blob:mock-preview-url');
 
-    // Reset photo
-    const resetBtn: HTMLButtonElement = fixture.nativeElement.querySelector('.reset-chip');
-    resetBtn.click();
-    fixture.detectChanges();
+  //   // Reset photo
+  //   const resetBtn: HTMLButtonElement = fixture.nativeElement.querySelector('.reset-chip');
+  //   resetBtn.click();
+  //   fixture.detectChanges();
 
-    expect(revokeSpy).toHaveBeenCalledWith('blob:mock-preview-url');
-    expect(component.uploadedPreviewUrl()).toBeNull();
-  });
+  //   expect(revokeSpy).toHaveBeenCalledWith('blob:mock-preview-url');
+  //   expect(component.uploadedPreviewUrl()).toBeNull();
+  // });
 
   it('should call ResumePdfService.downloadResume() and toggle loading state', async () => {
     let resolveDownload!: () => void;

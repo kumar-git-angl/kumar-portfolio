@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import {
   AbstractControl,
   FormBuilder,
@@ -17,11 +17,16 @@ function noWhitespaceValidator(control: AbstractControl): ValidationErrors | nul
   selector: 'app-contact-component',
   styleUrl: './contact-component.css',
   templateUrl: './contact-component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ContactComponent {
   private readonly fb = inject(FormBuilder);
-  readonly submitted = signal(false);
   readonly recipientEmail = 'kumarsunnyd01@gmail.com';
+
+  readonly submitted = signal(false);
+  readonly copied = signal(false);
+  readonly lastInquiry = signal<{ subject: string; body: string } | null>(null);
+  private copyTimeoutId: ReturnType<typeof setTimeout> | null = null;
 
   readonly contactForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, noWhitespaceValidator]],
@@ -43,12 +48,45 @@ export class ContactComponent {
     const { name, email, message } = this.contactForm.getRawValue();
     const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
     const body = encodeURIComponent(`From: ${name} (${email})\n\n${message}`);
-    window.location.href = `mailto:${this.recipientEmail}?subject=${subject}&body=${body}`;
+
+    this.lastInquiry.set({ subject, body });
     this.submitted.set(true);
+  }
+
+  getGmailWebUrl(): string {
+    const inquiry = this.lastInquiry();
+    const base = 'https://google.com' + encodeURIComponent(this.recipientEmail);
+    return inquiry ? `${base}&su=${inquiry.subject}&body=${inquiry.body}` : base;
+  }
+
+  getMailtoUrl(): string {
+    const inquiry = this.lastInquiry();
+    const base = `mailto:${this.recipientEmail}`;
+    return inquiry ? `${base}?subject=${inquiry.subject}&body=${inquiry.body}` : base;
+  }
+
+  async copyEmail(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.recipientEmail);
+    } catch {
+      const tempInput = document.createElement('input');
+      tempInput.value = this.recipientEmail;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+    }
+
+    this.copied.set(true);
+    if (this.copyTimeoutId) {
+      clearTimeout(this.copyTimeoutId);
+    }
+    this.copyTimeoutId = setTimeout(() => this.copied.set(false), 2500);
   }
 
   resetForm(): void {
     this.contactForm.reset();
     this.submitted.set(false);
+    this.lastInquiry.set(null);
   }
 }

@@ -79,7 +79,9 @@ describe('ContactComponent', () => {
 
     expect(component.submitted()).toBe(true);
     const banner: HTMLElement | null = fixture.nativeElement.querySelector('.success-banner');
-    expect(banner?.textContent).toContain('Message ready!');
+    expect(banner?.textContent).toContain(
+      "Message prepared! Choose how you'd like to send it: ✉️ Open in Gmail Web ↗  📧 Default Mail App  📋 Copy Email Edit",
+    );
 
     // Reset form
     const resetBtn: HTMLButtonElement = fixture.nativeElement.querySelector('.reset-btn');
