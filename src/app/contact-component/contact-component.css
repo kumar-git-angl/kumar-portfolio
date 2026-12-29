@@ -1,9 +1,50 @@
 .contact-section {
   border-bottom: none;
 }
+.header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+  .section-title {
+    margin-bottom: 0.4rem;
+  }
+}
 .subtitle {
   color: var(--text-secondary);
-  margin-bottom: 1.75rem;
+}
+.copy-btn,
+.btn-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+.copy-btn,
+.btn-action.secondary {
+  background: var(--bg-secondary);
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  &:hover {
+    background: var(--accent-glow);
+    border-color: var(--accent);
+  }
+}
+.btn-action.primary {
+  background: var(--accent);
+  color: #0b0f19;
+  border: 1px solid var(--accent);
+  &:hover {
+    background: var(--accent-hover);
+  }
 }
 .contact-form {
   max-width: 600px;
@@ -58,15 +99,20 @@
   padding: 1.25rem;
   border-radius: 0.75rem;
   display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.banner-actions {
+  display: flex;
   flex-wrap: wrap;
+  gap: 0.6rem;
   align-items: center;
-  gap: 0.75rem;
 }
 .reset-btn {
   background: var(--bg-card);
   color: var(--text-primary);
   border: 1px solid var(--border);
-  padding: 0.35rem 0.75rem;
+  padding: 0.45rem 0.8rem;
   border-radius: 0.375rem;
   cursor: pointer;
 }

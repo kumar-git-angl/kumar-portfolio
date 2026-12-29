@@ -1,12 +1,30 @@
 <section id="contact" class="section-wrapper contact-section" aria-labelledby="contact-heading">
-  <h2 id="contact-heading" class="section-title">Get In Touch</h2>
-  <p class="subtitle">Have a frontend role or project in mind? Send a direct message.</p>
+  <div class="header-bar">
+    <div>
+      <h2 id="contact-heading" class="section-title">Get In Touch</h2>
+      <p class="subtitle">
+        Have a frontend role or project in mind? Send a message or copy my email.
+      </p>
+    </div>
+
+    <button type="button" class="copy-btn" (click)="copyEmail()">
+      {{ copied() ? '✓ Copied: ' + recipientEmail : '📋 Copy Email (' + recipientEmail + ')' }}
+    </button>
+  </div>
 
   @if (submitted()) {
     <div class="success-banner" role="status">
-      <strong>Message ready!</strong> Thanks for reaching out. You can also email me directly at
-      <a href="mailto:kumarsunnyd01@gmail.com">kumarsunnyd01@gmail.com</a>.
-      <button type="button" class="reset-btn" (click)="resetForm()">Send another</button>
+      <span><strong>Message prepared!</strong> Choose how you'd like to send it:</span>
+      <div class="banner-actions">
+        <a [href]="getGmailWebUrl()" target="_blank" rel="noopener" class="btn-action primary">
+          ✉️ Open in Gmail Web ↗
+        </a>
+        <a [href]="getMailtoUrl()" class="btn-action secondary"> 📧 Default Mail App </a>
+        <button type="button" class="btn-action secondary" (click)="copyEmail()">
+          {{ copied() ? '✓ Copied!' : '📋 Copy Email' }}
+        </button>
+        <button type="button" class="reset-btn" (click)="resetForm()">Edit</button>
+      </div>
     </div>
   } @else {
     <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" novalidate class="contact-form">
@@ -53,7 +71,7 @@
       </div>
 
       <button type="submit" class="submit-btn" [disabled]="contactForm.invalid">
-        Send Message
+        Prepare Message
       </button>
     </form>
   }
